@@ -1,0 +1,104 @@
+# gold-advisor v1.4.0 配置
+# ======================================
+# 所有阈值可按个人偏好调整；字段说明见 SKILL.md。
+# 路径可用环境变量覆盖: GOLD_ADVISOR_CACHE_DIR / GOLD_ADVISOR_STATE_DIR /
+# GOLD_ADVISOR_DB_PATH / GOLD_ADVISOR_OUTPUT_DIR / GOLD_ADVISOR_CACHE_TTL
+
+# ============================================================
+# 数据源
+# ============================================================
+data_source:
+  # 真实模式重试次数（指数退避）
+  retry: 3
+  # 单次请求超时（秒）
+  timeout: 10
+  # 行情磁盘缓存 TTL（秒）；0 = 关闭缓存
+  cache_ttl: 600
+  # 行情磁盘缓存目录（留空 = 系统临时目录下的 gold-advisor/cache）
+  cache_dir: ""
+  # 默认历史回看自然日
+  history_days_default: 250
+  # 网络全挂时用本地 SQLite 价格库兜底（daily 例行累积的真实历史）。
+  # 本地库是 skill 唯一的"越用越完整"资产：外网被封/限流时仍能给出
+  # 真实历史，而不是 sample 假数据。false = 关闭该兜底。
+  use_local_store: true
+# 注：降级链不在本文件配置——每个标的的后端顺序写在
+# gold_advisor/instruments.py 的 backends / quote_backends 列表里。
+# 历史链：backends → 本地 SQLite 价格库 → 陈旧磁盘缓存 → sample mock；
+# 实时报价链：quote_backends → 本地价格库末值 → sample mock。
+
+# ============================================================
+# 预测引擎
+# ============================================================
+forecast:
+  # Monte Carlo 路径数
+  mc_paths: 2000
+# 注：预测周期固定为 1w/1m/3m/6m/1y（gold_advisor/models_horizons.py 的
+# ORDER）；P10/P50/P90 分位固定为 10%/50%/90%
+# （gold_advisor/models_monte_carlo.py）。两者均不可配置。
+
+# ============================================================
+# 因子权重（八类，缺数据子项剔除后重归一化）
+# ============================================================
+factors:
+  weights:
+    usd_dollar: 0.18        # 美元（DXY，负相关）
+    real_rate: 0.22         # 实际利率（TIPS，黄金定价之锚）
+    geopolitics: 0.10       # 地缘局势（GPR指数+新闻事件）
+    fund_flow: 0.12         # 资金流向（GLD持仓/COMEX持仓/成交量）
+    central_bank: 0.10      # 央行购金
+    policy_event: 0.08      # 政策事件（FOMC/关税/购金配额）
+    technical: 0.12         # 技术面（趋势/动量/均线）
+    correlated_assets: 0.08 # 关联资产（金银比/油/VIX/美股）
+
+# ============================================================
+# 知识库 / 数据库
+# ============================================================
+knowledge_base:
+  enabled: true
+  # SQLite 历史库路径（留空 = ~/.gold-advisor/db/gold_history.db）
+  db_path: ""
+# 注：知识库同步是手动触发的（kb_cli.py write），分析完不会自动写库，
+# 因此没有 auto_sync 开关。
+
+# ============================================================
+# 报告
+# ============================================================
+report:
+  # 默认报告深度: quick(5-8页) / standard(10-15页) / deep(20+页)
+  depth: standard
+
+# ============================================================
+# 数据获取权限与频率约束（v1.4.0 data_acquire.py 真实读取）
+# ============================================================
+data_access:
+  # 允许启用的来源类型（api/database/file/web），空列表 = 全部禁用
+  enabled_source_types: [api, database, file, web]
+  # HTTP/网页主机白名单；留空 = 不限制（仍受最小间隔约束）
+  allowed_hosts: []
+  # 本地文件/SQLite 允许的根目录；留空 = 不额外限制（始终禁止 skill 包内文件）
+  allowed_roots: []
+  # 同一主机/路径两次获取之间的最小间隔（秒）
+  min_interval_sec: 0.5
+  # 单次返回最大行数
+  max_rows: 10000
+  # 网页文本抽取保留的最大字符数
+  web_text_chars: 4000
+
+output:
+  # 报告输出目录（留空 = ~/.gold-advisor/outputs/，防二进制上传被拒）
+  dir: ""
+  filename_prefix: gold_report
+# 注：图表开关是 build_report(include_charts=...) 入参
+# （CLI：gold_cli.py report --no-charts 关闭），不在本文件配置。
+
+# ============================================================
+# 自定义标的（可选）：追加 ETF/基金代码
+# ============================================================
+# extra_instruments:
+#   - id: ETF_518800
+#     name: 国泰黄金ETF
+#     category: etf
+#     currency: CNY
+#     backends:
+#       - {kind: em, symbol: "1.518800"}

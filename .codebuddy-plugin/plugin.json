@@ -1,0 +1,71 @@
+{
+  "name": "gold-advisor",
+  "expertType": "agent",
+  "agentName": "gold-advisor",
+  "version": "1.4.0",
+  "description": "Multi-asset gold investment advisory covering XAU/COMEX/SHFE/SGE/paper gold/gold ETFs/SPDR GLD/GDX with multi-horizon (200-year backtest + 1w/1m/3m/6m/1y ahead) trend and magnitude forecasts via eight-factor quant analysis, 4-model ensembles and a portfolio-manager judgment layer.",
+  "author": {
+    "name": "skill-of-me",
+    "email": "you@example.com"
+  },
+  "agents": [
+    "./agents/gold-advisor.md"
+  ],
+  "homepage": "https://open.workbuddy.cn/docs/expert",
+  "license": "MIT",
+  "keywords": [
+    "gold",
+    "gold forecast",
+    "precious metals",
+    "investment advisory",
+    "quantitative analysis",
+    "portfolio manager"
+  ],
+  "displayName": {
+    "en": "Gold Advisor",
+    "zh": "黄金投资分析顾问"
+  },
+  "profession": {
+    "en": "Gold Investment Analyst",
+    "zh": "黄金投资分析师"
+  },
+  "displayDescription": {
+    "en": "Multi-asset gold advisory with 200-year backtest, eight-factor quant analysis, 4-model ensembles, and portfolio-manager judgment for trend and magnitude forecasts.",
+    "zh": "多标的黄金投资分析，200年历史回溯+八因子量化+4模型集成+投研经理判断层，输出方向概率与区间。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "08-FinanceInvestment",
+  "defaultInitPrompt": {
+    "zh": "分析当前黄金走势并预测未来1周至1年的涨跌趋势与幅度",
+    "en": "Analyze current gold trends and forecast price movements for 1 week to 1 year ahead"
+  },
+  "plugin": "gold-advisor",
+  "tags": [
+    {
+      "en": "Gold Investment",
+      "zh": "黄金投资"
+    },
+    {
+      "en": "Quantitative Analysis",
+      "zh": "量化分析"
+    },
+    {
+      "en": "Precious Metals",
+      "zh": "贵金属"
+    }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "分析当前黄金走势并预测未来1周至1年的涨跌趋势与幅度",
+      "en": "Analyze current gold trends and forecast price movements for 1 week to 1 year ahead"
+    },
+    {
+      "zh": "生成黄金投资的深度分析报告（Word/PDF/PPT）",
+      "en": "Generate a deep analysis report for gold investment (Word/PDF/PPT)"
+    },
+    {
+      "zh": "运行每日例行：数据累积+到期复盘+当日新预测",
+      "en": "Run daily routine: data accumulation + auto review + new forecast"
+    }
+  ]
+}
