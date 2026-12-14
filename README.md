@@ -12,6 +12,19 @@
 
 ---
 
+<!-- quickstart:start -->
+## ⚡ 30 秒上手
+
+1. **让 Agent 自己装（推荐）**：把本仓库链接发给支持 `SKILL.md` 的 Agent（Claude Code / Codex / WorkBuddy 等），然后说：
+
+   > 帮我安装这个 Skill：https://github.com/xiaciyiding24/gold-advisor。阅读 SKILL.md 后，用 gold-advisor 分析当前黄金走势，给我未来 1 个月的概率区间。
+
+2. **或者手动加载**：`git clone https://github.com/xiaciyiding24/gold-advisor.git`，把仓库根目录（`SKILL.md` 所在处）放入你的 Agent Skills 目录。
+
+**环境**：Python · 依赖见 requirements.txt · [English quick start ↓](#english) · [回到顶部 ↑](#top)
+<!-- quickstart:end -->
+
+---
 多标的 × 多周期（回溯最长 **200 年** + 预测 **1周/1月/3月/半年/1年**）的黄金
 投资分析 ZCode skill：八类因子量化 → 技术/ARIMA/GARCH/MonteCarlo 分周期集成 →
 **投研经理判断层** → Word/PDF/PPT 报告 → 11 类知识库双向同步 → **每日例行 +
