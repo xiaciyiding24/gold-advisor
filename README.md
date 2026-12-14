@@ -189,3 +189,6 @@ python clean_pyc.py --check    # 守门检查：有残留退出码 1
 
 预测为概率参考而非投资建议；1971年前金价为官价不构成预测依据；
 纸黄金为代理口径。全文见 references/disclaimer.md。
+## English
+
+**Gold investment analysis advisor.** Multi-asset (London XAU, COMEX GC, SGE gold, Au9999, bank paper-gold proxies, gold ETFs like 518880 and GLD, gold-miner indices/ETFs, GDX) × multi-horizon trend and probability forecasts, with up to 200 years of history for long-cycle context. Free data sources, no API key.
