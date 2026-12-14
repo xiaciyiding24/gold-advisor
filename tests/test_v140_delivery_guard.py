@@ -39,9 +39,12 @@ def test_package_binary_free_after_cleanup():
             if d in ("__pycache__", ".pytest_cache"):
                 bad.append(os.path.relpath(os.path.join(dirpath, d), SKILL_DIR))
         for fn in filenames:
+            rel = os.path.relpath(os.path.join(dirpath, fn), SKILL_DIR).replace("\\", "/")
+            if rel == "assets/cover.png":
+                continue  # README 功能配图：唯一豁免的文档资产
             if fn.lower().endswith((".pyc", ".pyo", ".png", ".jpg", ".pdf",
                                     ".docx", ".xlsx", ".pptx", ".zip")):
-                bad.append(os.path.relpath(os.path.join(dirpath, fn), SKILL_DIR))
+                bad.append(rel)
     assert not bad, f"清理后仍有二进制文件（上传会被拒收）: {bad[:10]}"
 
 

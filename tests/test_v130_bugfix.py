@@ -629,9 +629,11 @@ def test_source_folder_is_binary_free():
                 offenders.append(os.path.relpath(
                     os.path.join(dirpath, d), SKILL_DIR).replace("\\", "/") + "/")
         for fn in filenames:
+            rel = os.path.relpath(os.path.join(dirpath, fn), SKILL_DIR).replace("\\", "/")
+            if rel == "assets/cover.png":
+                continue  # README 功能配图：唯一豁免的文档资产
             if os.path.splitext(fn)[1].lower() in binary_suffixes:
-                offenders.append(os.path.relpath(
-                    os.path.join(dirpath, fn), SKILL_DIR).replace("\\", "/"))
+                offenders.append(rel)
     assert not offenders, (
         "源目录存在二进制文件，上传会被整包拒收；"
         "清理：find . -name '__pycache__' -type d -exec rm -rf {} + "

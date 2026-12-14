@@ -1,5 +1,17 @@
 # gold-advisor 黄金投资分析 v1.4.0
 
+<a id="top"></a>
+
+![封面：黄金投资 分析顾问 — Gold Advisor](assets/cover.png)
+
+> **中文** · 多资产 × 多周期，八类因子与四模型集成，输出概率区间、目标价与可追溯回测。
+>
+> **English** · Gold investment research across assets and horizons: 8 factor families, a 4-model ensemble, 200 years of history, probability ranges, target prices and traceable backtests.
+
+**中文** · [English](#english)
+
+---
+
 多标的 × 多周期（回溯最长 **200 年** + 预测 **1周/1月/3月/半年/1年**）的黄金
 投资分析 ZCode skill：八类因子量化 → 技术/ARIMA/GARCH/MonteCarlo 分周期集成 →
 **投研经理判断层** → Word/PDF/PPT 报告 → 11 类知识库双向同步 → **每日例行 +
@@ -192,3 +204,5 @@ python clean_pyc.py --check    # 守门检查：有残留退出码 1
 ## English
 
 **Gold investment analysis advisor.** Multi-asset (London XAU, COMEX GC, SGE gold, Au9999, bank paper-gold proxies, gold ETFs like 518880 and GLD, gold-miner indices/ETFs, GDX) × multi-horizon trend and probability forecasts, with up to 200 years of history for long-cycle context. Free data sources, no API key.
+
+<p align="right"><sub><a href="#top">↑ 中文 / Back to top</a></sub></p>

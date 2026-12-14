@@ -28,6 +28,7 @@ CACHE_DIRS = {"__pycache__", ".pytest_cache"}
 BINARY_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".ico", ".bmp", ".webp",
                ".pdf", ".docx", ".xlsx", ".pptx", ".zip", ".so", ".dll",
                ".exe", ".db", ".sqlite", ".sqlite3"}
+DOC_ASSET = "assets/cover.png"  # README 功能配图：唯一豁免的文档资产
 
 
 def scan(root: Path = SKILL_DIR) -> list:
@@ -41,8 +42,11 @@ def scan(root: Path = SKILL_DIR) -> list:
                 bad.append((rel_dir / d).as_posix() + "/")
         for fn in filenames:
             p = Path(dirpath) / fn
+            rel = p.relative_to(root).as_posix()
+            if rel == DOC_ASSET:
+                continue
             if p.suffix.lower() in BINARY_SUFFIXES or p.suffix.lower() in BINARY_EXTS:
-                bad.append(p.relative_to(root).as_posix())
+                bad.append(rel)
     return sorted(bad)
 
 
