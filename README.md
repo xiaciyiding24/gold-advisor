@@ -4,9 +4,9 @@
 
 ![封面：黄金投资 分析顾问 — Gold Advisor](assets/cover.png)
 
-> **中文** · 多资产 × 多周期，八类因子与四模型集成，输出概率区间、目标价与可追溯回测。
+> **中文** · 黄金投资分析：伦敦金、COMEX、沪金、黄金 ETF 多标的多周期趋势与概率预测，回溯 200 年，免 Key 数据
 >
-> **English** · Gold investment research across assets and horizons: 8 factor families, a 4-model ensemble, 200 years of history, probability ranges, target prices and traceable backtests.
+> **English** · Gold investment advisor: trend and probability forecasts across XAU, COMEX, SGE gold and gold ETFs, multiple horizons, 200-year history, key-free data
 
 **中文** · [English](#english)
 
