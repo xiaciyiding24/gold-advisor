@@ -26,6 +26,9 @@ description: >
   伦敦金, 现货黄金, COMEX黄金, 沪金, 上金所, 纸黄金, 黄金ETF, 518880,
   黄金股, 央行购金, 金价200年, 黄金长史, gold forecast, gold advisor,
   黄金报告, 黄金每日跟踪, 黄金回测, 预测复盘, 黄金MCP, 黄金多少钱一克.
+license: MIT
+author: "Skill of Me"
+allowed-tools: Bash, Read, Write, Edit, Glob, Grep, WebFetch, WebSearch
 ---
 
 # gold-advisor 黄金投资分析
